@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/entidades/estacion_trabajo.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_station"]
+size = Vector3(1.2, 1.0, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_station"]
+size = Vector3(1.2, 1.0, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape_interaction"]
+size = Vector3(1.8, 1.8, 1.8)
+
+[node name="EstacionTrabajo" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("BoxShape_station")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.5, 0)
+mesh = SubResource("BoxMesh_station")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0, 1.45, 0)
+font_size = 32
+outline_size = 8
+text = "Estación"
+
+[node name="ProgressLabel" type="Label3D" parent="."]
+position = Vector3(0, 1.15, 0)
+font_size = 24
+modulate = Color(0.43, 0.8, 0.7, 1)
+
+[node name="InteractionArea" type="Area3D" parent="."]
+position = Vector3(0, 0.5, -0.8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("BoxShape_interaction")
