@@ -70,10 +70,11 @@ Las máquinas procesan los ingredientes antes de entregarlos. La mejora opcional
 | Acción | Teclas |
 | --- | --- |
 | Mover a la barista | `W`, `A`, `S`, `D` o flechas |
-| Interactuar con la estación, cliente u objeto cercano | `E` o `Espacio` |
+| Girar la cámara | Mantener clic derecho y mover el ratón |
+| Interactuar con la estación, cliente u objeto cercano | `E`, `F` o `Espacio` |
 | Seleccionar niveles, ver resultados y mejorar máquinas | Ratón |
 
-Acércate a una estación para recoger o procesar ingredientes. En la estación de ensamblaje, reúne los ingredientes requeridos; luego acércate al cliente y pulsa **E** o **Espacio** para entregar el pedido.
+Acércate a una estación para recoger o procesar ingredientes. En la estación de ensamblaje, reúne los ingredientes requeridos; luego acércate al cliente y pulsa **E**, **F** o **Espacio** para entregar el pedido.
 
 ## 💾 Guardado
 

@@ -26,12 +26,14 @@ mesh = SubResource("BoxMesh_station")
 
 [node name="Label3D" type="Label3D" parent="."]
 position = Vector3(0, 1.45, 0)
+billboard = 1
 font_size = 32
 outline_size = 8
 text = "Estación"
 
 [node name="ProgressLabel" type="Label3D" parent="."]
 position = Vector3(0, 1.15, 0)
+billboard = 1
 font_size = 24
 modulate = Color(0.43, 0.8, 0.7, 1)
 

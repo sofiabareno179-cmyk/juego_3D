@@ -85,12 +85,6 @@ func _build_environment() -> void:
 	_sunlight.light_energy = 1.0
 	_sunlight.shadow_enabled = true
 	add_child(_sunlight)
-	var camera: Camera3D = Camera3D.new()
-	camera.position = Vector3(12.5, 15.0, 22.5)
-	camera.fov = 45.0
-	add_child(camera)
-	camera.look_at(Vector3(0.0, 1.5, 4.5))
-	camera.current = true
 
 
 func _build_cafe() -> void:

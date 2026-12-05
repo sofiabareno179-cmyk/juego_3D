@@ -141,11 +141,11 @@ offset_top = -46.0
 offset_right = 520.0
 offset_bottom = -14.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
 theme_override_colors/font_outline_color = Color(0.96, 0.92, 0.85, 1)
 theme_override_constants/outline_size = 4
-text = "WASD / flechas: mover   ·   E / Espacio: interactuar"
+text = "WASD/flechas · Cámara: clic der. + ratón · Usar: E/F/Espacio"
 
 [connection signal="pressed" from="MarginContainer/TopBar/ShopButton" to="." method="_on_shop_pressed"]
 [connection signal="pressed" from="MarginContainer/TopBar/LevelsButton" to="." method="_on_levels_pressed"]

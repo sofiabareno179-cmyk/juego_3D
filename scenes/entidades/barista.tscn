@@ -22,7 +22,9 @@ collision_mask = 3
 position = Vector3(0, 0.82, 0)
 shape = SubResource("CapsuleShape_body")
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Modelo" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Modelo"]
 position = Vector3(0, 0.82, 0)
 mesh = SubResource("CapsuleMesh_body")
 
@@ -34,8 +36,22 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
 shape = SubResource("CapsuleShape_body")
 
-[node name="HandMarker" type="Marker3D" parent="."]
+[node name="HandMarker" type="Marker3D" parent="Modelo"]
 position = Vector3(0.42, 1.05, -0.18)
 
-[node name="CarriedItem" type="MeshInstance3D" parent="HandMarker"]
+[node name="CarriedItem" type="MeshInstance3D" parent="Modelo/HandMarker"]
 mesh = SubResource("SphereMesh_item")
+
+[node name="PivoteCamara" type="Node3D" parent="."]
+position = Vector3(0, 1.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="PivoteCamara"]
+rotation_degrees = Vector3(0, 180, 0)
+spring_length = 3.2
+margin = 0.2
+collision_mask = 3
+
+[node name="Camera3D" type="Camera3D" parent="PivoteCamara/SpringArm3D"]
+rotation_degrees = Vector3(-15, 180, 0)
+current = true
+fov = 60.0
