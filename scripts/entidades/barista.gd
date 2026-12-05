@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y -= 24.0 * delta
 	move_and_slide()
 	if direction.length_squared() > 0.01:
-		var target_angle: float = atan2(direction.x, direction.z)
+		var target_angle: float = atan2(direction.x, -direction.z)
 		rotation.y = lerp_angle(rotation.y, target_angle, rotation_speed * delta)
 	if Input.is_action_just_pressed(&"interact"):
 		interact_with_nearest()

@@ -27,8 +27,10 @@ mesh = SubResource("CapsuleMesh_customer")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
 [node name="OrderLabel" type="Label3D" parent="."]
-position = Vector3(0, 2.1, 0)
-font_size = 28
+position = Vector3(0, 2.2, 0)
+billboard = 1
+fixed_size = true
+font_size = 36
 outline_size = 8
 
 [node name="PatienceLabel" type="Label3D" parent="."]
