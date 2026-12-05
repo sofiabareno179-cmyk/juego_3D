@@ -78,11 +78,6 @@ layout_mode = 2
 text = "Fin del día"
 horizontal_alignment = 1
 
-[node name="UnlockTerrace" type="Button" parent="Panel/VBoxContainer"]
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_mint")
-text = "Desbloquear Terraza Sakura ($250)"
-
 [node name="UpgradeMachines" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_pink")

@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud_cafeteria.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_mejoras.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_niveles.tscn" id="3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
 bg_color = Color(0.97, 0.91, 0.82, 0.94)
@@ -13,6 +14,17 @@ content_margin_left = 12.0
 content_margin_top = 8.0
 content_margin_right = 12.0
 content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shop_button"]
+bg_color = Color(0.75, 0.43, 0.53, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
 
 [node name="HudCafeteria" type="CanvasLayer"]
 script = ExtResource("1")
@@ -38,42 +50,102 @@ theme_override_constants/separation = 20
 [node name="Day" type="Label" parent="MarginContainer/TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
 text = "Día 1"
+
+[node name="LevelName" type="Label" parent="MarginContainer/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
+text = "Apertura Matutina"
 
 [node name="Clock" type="Label" parent="MarginContainer/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
 text = "03:00"
 horizontal_alignment = 1
 
 [node name="Money" type="Label" parent="MarginContainer/TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
 text = "$ 150"
 
 [node name="Stars" type="Label" parent="MarginContainer/TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
 text = "★ 3.0"
+
+[node name="LevelsButton" type="Button" parent="MarginContainer/TopBar"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_shop_button")
+theme_override_colors/font_color = Color(1, 0.96, 0.93, 1)
+text = "Niveles"
 
 [node name="ShopButton" type="Button" parent="MarginContainer/TopBar"]
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_shop_button")
+theme_override_colors/font_color = Color(1, 0.96, 0.93, 1)
 text = "Tienda"
 
 [node name="MenuMejoras" parent="." instance=ExtResource("2")]
 visible = false
+
+[node name="MenuNiveles" parent="." instance=ExtResource("3")]
+visible = false
+
+[node name="SpecialOrder" type="Label" parent="."]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 102.0
+offset_right = -22.0
+offset_bottom = 132.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.44, 0.20, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.98, 0.92, 0.83, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+
+[node name="Objective" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -720.0
+offset_top = -64.0
+offset_right = -22.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
+theme_override_colors/font_outline_color = Color(0.96, 0.92, 0.85, 1)
+theme_override_constants/outline_size = 4
+autowrap_mode = 3
+horizontal_alignment = 2
 
 [node name="Instructions" type="Label" parent="."]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 22.0
-offset_top = -42.0
+offset_top = -46.0
 offset_right = 520.0
 offset_bottom = -14.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.28, 0.18, 0.19, 1)
+theme_override_colors/font_outline_color = Color(0.96, 0.92, 0.85, 1)
+theme_override_constants/outline_size = 4
 text = "WASD / flechas: mover   ·   E / Espacio: interactuar"
 
 [connection signal="pressed" from="MarginContainer/TopBar/ShopButton" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="MarginContainer/TopBar/LevelsButton" to="." method="_on_levels_pressed"]
