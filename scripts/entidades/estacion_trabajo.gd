@@ -15,6 +15,8 @@ enum StationMode { PROVIDER, PROCESSOR, ASSEMBLY, TRASH }
 
 var _busy: bool = false
 var _assembly_inventory: Dictionary = {}
+var _processing_id: int = 0
+var is_unlocked: bool = true
 
 
 func _ready() -> void:
@@ -34,7 +36,7 @@ func _ready() -> void:
 
 
 func interact(barista: Node) -> void:
-	if _busy or not barista.has_method(&"set_held_item"):
+	if not is_unlocked or _busy or not barista.has_method(&"set_held_item"):
 		return
 	var held_item: StringName = StringName(barista.get(&"held_item"))
 	match mode:
@@ -71,9 +73,11 @@ func _try_assemble_recipe() -> StringName:
 		[&"cafe_molido", &"leche_espumada", &"cappuccino"],
 		[&"espresso", &"leche_espumada", &"cappuccino"],
 		[&"cappuccino", &"jarabe_sakura", &"sakura_latte"],
-		[&"sakura_latte", &"croissant", &"combo_dulce"]
+		[&"cappuccino", &"croissant", &"combo_dulce"]
 	]
 	for recipe: Array in recipes:
+		if not CafeManager.is_recipe_unlocked(StringName(recipe[2])):
+			continue
 		var first: StringName = StringName(recipe[0])
 		var second: StringName = StringName(recipe[1])
 		if int(_assembly_inventory.get(first, 0)) > 0 and int(_assembly_inventory.get(second, 0)) > 0:
@@ -93,13 +97,15 @@ func _remove_ingredient(item: StringName) -> void:
 
 func _start_processing(barista: Node) -> void:
 	_busy = true
+	_processing_id += 1
+	var current_processing_id: int = _processing_id
 	progress_label.visible = true
 	_play_scale_effect()
 	var duration: float = CafeManager.get_machine_duration(processing_seconds)
 	var elapsed: float = 0.0
 	while elapsed < duration:
 		await get_tree().create_timer(0.05).timeout
-		if not is_inside_tree():
+		if not is_inside_tree() or current_processing_id != _processing_id:
 			return
 		elapsed += 0.05
 		progress_label.text = "%d%%" % int(minf(elapsed / duration, 1.0) * 100.0)
@@ -108,6 +114,23 @@ func _start_processing(barista: Node) -> void:
 	_busy = false
 	progress_label.visible = false
 	_play_scale_effect()
+
+
+func reset_for_level() -> void:
+	_processing_id += 1
+	_busy = false
+	_assembly_inventory.clear()
+	progress_label.visible = false
+	station_label.text = station_name
+
+
+func set_level_unlocked(unlocked: bool) -> void:
+	is_unlocked = unlocked
+	visible = unlocked
+	collision_layer = 2 if unlocked else 0
+	$CollisionShape3D.disabled = not unlocked
+	interaction_area.monitoring = unlocked
+	interaction_area.monitorable = unlocked
 
 
 func _play_scale_effect() -> void:
